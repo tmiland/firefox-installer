@@ -1,0 +1,15 @@
+name: Upstream check
+
+on:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verify Mozilla metadata and download URLs
+        run: ./firefox_installer.sh --check
